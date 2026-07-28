@@ -1303,6 +1303,18 @@ impl PhysicalDeviceProperties {
             extensions.push(ext::external_memory_dma_buf::NAME);
         }
 
+        // Optional `VK_EXT_image_drm_format_modifier`
+        //
+        // Companion to the two extensions above: importing a dma-buf is only
+        // half the job. Hardware video decoders hand out tiled or compressed
+        // surfaces, and reconstructing such an image requires stating its DRM
+        // format modifier at creation time. Without this extension only linear
+        // dma-bufs can be imported, which excludes essentially every real
+        // decoder output.
+        if self.supports_extension(ext::image_drm_format_modifier::NAME) {
+            extensions.push(ext::image_drm_format_modifier::NAME);
+        }
+
         // Optional `VK_EXT_memory_budget`
         if self.supports_extension(ext::memory_budget::NAME) {
             extensions.push(ext::memory_budget::NAME);
